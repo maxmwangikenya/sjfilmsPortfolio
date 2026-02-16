@@ -12,15 +12,20 @@ const Photography = () => {
           "WRTI Conference-381.jpg",
           "WRTI Conference-401.jpg",
           "WRTI Conference-414.jpg",
+          "WRTI Conference-564.jpg",
+          "WRTI Conference-604.jpg",
+          "WRTI Conference-629.jpg",
+          "WRTI Conference-84.jpg",
         ],
       },
-            {
+      {
         title: "Universities Fund",
         folder: "University Fund",
         photos: [
-          "20251014100746_IMG_9168.jpg",
           "The Universites funds-143.jpg",
           "The Universites funds-281.jpg",
+          "The Universites funds-302.jpg",
+          "The Universites funds-54.jpg",
           "The Universites funds-55.jpg",
         ],
       },
@@ -50,13 +55,12 @@ const Photography = () => {
   const [lightboxAlt, setLightboxAlt] = useState("");
 
   const buildPublicUrl = (categoryFolder, filename) => {
-    const rawPath = `/Images/Photography/${categoryFolder}/${filename}`;
-    return encodeURI(rawPath);
+    return encodeURI(`/Images/Photography/${categoryFolder}/${filename}`);
   };
 
   const openLightbox = (src, alt) => {
     setLightboxSrc(src);
-    setLightboxAlt(alt || "Photo");
+    setLightboxAlt(alt);
     document.body.style.overflow = "hidden";
   };
 
@@ -68,7 +72,6 @@ const Photography = () => {
 
   return (
     <div className="photo-page">
-      {/* Page Header */}
       <header className="photo-header">
         <h1 className="photo-title">Photography</h1>
         <p className="photo-subtitle">
@@ -76,7 +79,6 @@ const Photography = () => {
         </p>
       </header>
 
-      {/* Categories */}
       <main className="photo-content">
         {categories.map((cat) => (
           <section className="photo-section" key={cat.title}>
@@ -85,23 +87,25 @@ const Photography = () => {
               <div className="photo-divider" />
             </div>
 
-            <div className="photo-grid">
+            <div
+              className={`photo-grid ${
+                cat.title === "Gigiri Social" ? "photo-grid--social" : ""
+              }`}
+            >
               {cat.photos.map((file) => {
                 const src = buildPublicUrl(cat.folder, file);
                 const alt = `${cat.title} - ${file}`;
 
                 return (
                   <button
-                    type="button"
-                    key={`${cat.title}-${file}`}
+                    key={file}
                     className="photo-tile"
                     onClick={() => openLightbox(src, alt)}
-                    aria-label={`Open ${alt}`}
                   >
                     <img
-                      className="photo-img"
                       src={src}
                       alt={alt}
+                      className="photo-img"
                       loading="lazy"
                     />
                   </button>
@@ -112,15 +116,21 @@ const Photography = () => {
         ))}
       </main>
 
-      {/* Lightbox */}
       {lightboxSrc && (
-        <div className="lightbox" role="dialog" aria-modal="true" onClick={closeLightbox}>
-          <button className="lightbox-close" onClick={closeLightbox} aria-label="Close">
+        <div className="lightbox" onClick={closeLightbox}>
+          <button className="lightbox-close" onClick={closeLightbox}>
             ✕
           </button>
 
-          <div className="lightbox-inner" onClick={(e) => e.stopPropagation()}>
-            <img className="lightbox-img" src={lightboxSrc} alt={lightboxAlt} />
+          <div
+            className="lightbox-inner"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={lightboxSrc}
+              alt={lightboxAlt}
+              className="lightbox-img"
+            />
             <p className="lightbox-caption">{lightboxAlt}</p>
           </div>
         </div>

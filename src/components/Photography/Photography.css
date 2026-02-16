@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Bebas+Neue&family=Archivo:ital,wght@0,100..900;1,100..900&display=swap");
-
 :root {
   --bg: #000;
   --panel: rgba(255, 255, 255, 0.04);
@@ -12,298 +10,170 @@
   --radius: 18px;
 }
 
-/* =========================
-   PAGE
-========================= */
+/* PAGE */
 
 .photo-page {
   min-height: 100vh;
   background: linear-gradient(180deg, #000 0%, #070707 45%, #000 100%);
   color: var(--text);
   font-family: "Archivo", sans-serif;
-  overflow-x: hidden;
 }
+
+/* HEADER */
 
 .photo-header {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 7.5rem 1.25rem 2.75rem;
+  padding: 7rem 1.5rem 2.5rem;
   text-align: center;
 }
 
 .photo-title {
   font-family: "Bebas Neue", sans-serif;
-  font-size: clamp(2.3rem, 4.5vw, 4.2rem);
+  font-size: clamp(2.2rem, 4vw, 4rem);
   letter-spacing: 3px;
-  color: var(--title);
-  margin: 0 0 0.75rem;
   text-transform: uppercase;
 }
 
 .photo-subtitle {
-  margin: 0 auto;
   max-width: 820px;
-  font-family: "Inter", sans-serif;
-  font-size: 1.05rem;
-  line-height: 1.75;
+  margin: 0 auto;
   color: var(--muted);
+  line-height: 1.7;
 }
 
-/* =========================
-   SECTIONS
-========================= */
+/* CONTENT */
 
 .photo-content {
-  max-width: 1400px;
+  max-width: 1500px;
   margin: 0 auto;
-  padding: 0 1.25rem 5rem;
+  padding: 0 1.5rem 5rem;
 }
 
 .photo-section {
-  margin-top: 3.25rem;
-}
-
-.photo-section-head {
-  display: grid;
-  gap: 0.9rem;
-  align-items: end;
-  margin-bottom: 1.4rem;
+  margin-top: 3rem;
 }
 
 .photo-section-title {
-  margin: 0;
   font-family: "Bebas Neue", sans-serif;
-  font-size: clamp(1.6rem, 2.3vw, 2.2rem);
+  font-size: 2rem;
   letter-spacing: 2px;
-  color: var(--title);
   text-transform: uppercase;
 }
 
 .photo-divider {
   height: 1px;
-  width: 100%;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.34),
-    rgba(255, 255, 255, 0.1),
-    rgba(255, 255, 255, 0)
-  );
+  background: rgba(255, 255, 255, 0.2);
+  margin: 1rem 0 2rem;
 }
 
-/* =========================
-   GRID
-========================= */
+/* GRID */
 
 .photo-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(1, 1fr);
   gap: 1rem;
-}
-
-/* =========================
-   SPECIAL GRID: GIGIRI SOCIAL
-   Force 4 columns on larger screens
-========================= */
-
-.photo-grid--social {
-  grid-template-columns: 1fr;
 }
 
 @media (min-width: 600px) {
   .photo-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.1rem;
-  }
-
-  .photo-grid--social {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
-/* Laptop */
 @media (min-width: 1024px) {
-  .photo-header {
-    padding: 8.5rem 2rem 3rem;
-  }
-
-  .photo-content {
-    padding: 0 2rem 6rem;
-  }
-
-  /* Default categories */
   .photo-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.2rem;
+    grid-template-columns: repeat(3, 1fr);
   }
 
-  /* Gigiri Social forced to 4 */
   .photo-grid--social {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
-/* Larger laptop / wide screens */
-@media (min-width: 1366px) {
-  .photo-content {
-    max-width: 1600px;
-  }
-
-  /* Default categories */
+@media (min-width: 1600px) {
   .photo-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: repeat(4, 1fr);
   }
 
-  /* Keep Gigiri at 4 (do not increase) */
   .photo-grid--social {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
-/* Ultra-wide */
-@media (min-width: 1700px) {
-  .photo-content {
-    max-width: 1750px;
-  }
-
-  /* Default categories go to 5 */
-  .photo-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-
-  /* Gigiri stays at 4 */
-  .photo-grid--social {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-/* =========================
-   TILE
-========================= */
+/* TILE */
 
 .photo-tile {
   border: 1px solid var(--border);
   background: var(--panel);
   border-radius: var(--radius);
   overflow: hidden;
-  padding: 0;
   cursor: pointer;
-  text-align: left;
-  display: block;
-  width: 100%;
-  appearance: none;
-  -webkit-appearance: none;
-  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
-}
-
-.photo-tile:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.35);
-  outline-offset: 3px;
+  transition: 0.2s ease;
 }
 
 .photo-tile:hover {
-  transform: translateY(-2px);
-  background: var(--panel2);
+  transform: translateY(-3px);
   border-color: var(--border2);
+  background: var(--panel2);
 }
 
-/* =========================
-   IMAGE
-========================= */
+/* IMAGE */
 
 .photo-img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   display: block;
-  filter: contrast(1.06) brightness(0.98) saturate(1.05);
-  transition: filter 220ms ease, transform 220ms ease;
+  transition: 0.3s ease;
 }
 
 .photo-tile:hover .photo-img {
-  filter: contrast(1.1) brightness(1.03) saturate(1.1);
-  transform: scale(1.01);
+  transform: scale(1.03);
 }
 
-/* =========================
-   LIGHTBOX
-========================= */
+/* LIGHTBOX */
 
 .lightbox {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.82);
+  background: rgba(0, 0, 0, 0.9);
   display: grid;
   place-items: center;
   z-index: 9999;
-  padding: 1.25rem;
+  padding: 2rem;
 }
 
 .lightbox-inner {
-  width: min(1100px, 96vw);
-  background: rgba(10, 10, 10, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  max-width: 1100px;
+  width: 100%;
+  background: #111;
   border-radius: 18px;
   overflow: hidden;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
 }
 
 .lightbox-img {
   width: 100%;
-  height: auto;
-  display: block;
-  max-height: 78vh;
+  max-height: 80vh;
   object-fit: contain;
-  background: #000;
-  filter: none;
+  display: block;
 }
 
 .lightbox-caption {
-  margin: 0;
-  padding: 0.9rem 1rem;
-  font-family: "Inter", sans-serif;
-  font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.75);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  word-break: break-word;
+  padding: 1rem;
+  color: var(--muted);
 }
 
 .lightbox-close {
   position: fixed;
-  top: 18px;
-  right: 18px;
+  top: 20px;
+  right: 20px;
   width: 44px;
   height: 44px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(15, 15, 15, 0.9);
+  border-radius: 10px;
+  background: #111;
+  border: 1px solid var(--border);
   color: #fff;
   font-size: 20px;
   cursor: pointer;
-  display: grid;
-  place-items: center;
-}
-
-.lightbox-close:hover {
-  border-color: rgba(255, 255, 255, 0.28);
-  background: rgba(20, 20, 20, 0.95);
-}
-
-/* =========================
-   REDUCED MOTION
-========================= */
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-    animation: none !important;
-  }
-
-  .photo-tile:hover {
-    transform: none !important;
-  }
-
-  .photo-tile:hover .photo-img {
-    transform: none !important;
-  }
 }
