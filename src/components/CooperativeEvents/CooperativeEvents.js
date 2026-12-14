@@ -1,38 +1,34 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./CooperativeEvents.css";
+import PreviewVideo from "../PreviewVideo";
+import { getLocalPreviewSrc } from '../../mediaPaths';
 
 const CorporateEvents = () => {
   const [fullscreenVideo, setFullscreenVideo] = useState(null);
 
   const videos = [
     {
-      id: "orSkwGpcc70",
       title: "Wildlife and Training Institute Conference 2025 - Day 1 Set Up",
-      preview: "https://videos.sjfilmworks.com/previews/wrti-set-up-mp4-preview.mp4",
+      preview: getLocalPreviewSrc("wrti-set-up-mp4-preview.mp4"),
     },
     {
-      id: "DqTsWadIHW0",
       title: "YM Stanchart Marathon with Savannah X Heineken",
       preview:
-        "https://videos.sjfilmworks.com/previews/ym-stanchart-marathon-with-savannah-x-heineken-1-mp4-preview.mp4",
+        getLocalPreviewSrc("ym-stanchart-marathon-with-savannah-x-heineken-1-mp4-preview.mp4"),
     },
     {
-      id: "KCq66d00-tc",
       title: "Gigiri Social Club - Launch",
-      // ✅ FIXED: use the real file that exists on the server
-      preview: "https://videos.sjfilmworks.com/previews/gigirisocialclublaunchpreview.mp4",
+      preview: getLocalPreviewSrc("gigirisocialclublaunchpreview.mp4"),
     },
     {
-      id: "AxwpTJWI7ZU",
       title: "YM@ NANAI'S CAFE PARTY",
       preview:
-        "https://videos.sjfilmworks.com/previews/ym-nanai-s-cafe-party-1-mp4-preview.mp4",
+        getLocalPreviewSrc("ym-nanai-s-cafe-party-1-mp4-preview.mp4"),
     },
     {
-      id: "gdXG2XXJ0t4",
       title: "Wildlife Research and Training Institute - Exhibitors Day 2 2025",
       preview:
-        "https://videos.sjfilmworks.com/previews/wrti-day-2-exhibitors-interviews-mp4-preview.mp4",
+        getLocalPreviewSrc("wrti-day-2-exhibitors-interviews-mp4-preview.mp4"),
     },
   ];
 
@@ -43,65 +39,15 @@ const CorporateEvents = () => {
     setFullscreenVideo(null);
   };
 
-  const buildFullscreenSrc = (id) =>
-    `https://www.youtube.com/embed/${id}?autoplay=1&controls=1` +
-    `&modestbranding=1&rel=0&iv_load_policy=3&showinfo=0`;
-
-  // ✅ autoplay nudge (helps mobile Safari/Chrome)
-  const MP4Preview = ({ src, title }) => {
-    const ref = useRef(null);
-
-    useEffect(() => {
-      const v = ref.current;
-      if (!v) return;
-
-      const tryPlay = async () => {
-        try {
-          v.muted = true;
-          v.playsInline = true;
-          const p = v.play();
-          if (p && typeof p.catch === "function") await p;
-        } catch {
-          // ignore autoplay policy
-        }
-      };
-
-      tryPlay();
-    }, [src]);
-
-    const nudge = () => {
-      const v = ref.current;
-      if (!v) return;
-      const p = v.play();
-      if (p && typeof p.catch === "function") p.catch(() => {});
-    };
-
-    return (
-      <video
-        ref={ref}
-        className="corporate-preview"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        onCanPlay={nudge}
-        onLoadedData={nudge}
-        aria-label={title}
-        disablePictureInPicture
-        controlsList="nodownload noplaybackrate noremoteplayback"
-        onError={() => console.error("Preview failed:", src)}
-      >
-        <source src={src} type="video/mp4" />
-      </video>
-    );
-  };
-
   const VideoStage = ({ video, className, onClick }) => (
     <div className={className} onClick={onClick} role="button" tabIndex={0}>
       <div className="video-stage">
         <div className="video-stage-inner">
-          <MP4Preview src={video.preview} title={video.title} />
+          <PreviewVideo
+            mp4Src={video.preview}
+            title={video.title}
+            className="corporate-preview"
+          />
         </div>
       </div>
 
@@ -119,13 +65,15 @@ const CorporateEvents = () => {
             ✕
           </button>
 
-          <iframe
+          <video
             className="fullscreen-video"
-            src={buildFullscreenSrc(videos[fullscreenVideo].id)}
+            src={videos[fullscreenVideo].preview}
+            controls
+            autoPlay
+            playsInline
+            preload="metadata"
             title={videos[fullscreenVideo].title}
-            frameBorder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
+            style={{ objectFit: "contain", width: "95vw", height: "95vh", background: "#000" }}
           />
         </div>
       )}

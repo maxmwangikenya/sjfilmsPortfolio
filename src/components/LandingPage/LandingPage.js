@@ -1,39 +1,28 @@
 // LandingPage.js
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import './LandingPage.css';
+import PreviewVideo from '../PreviewVideo';
+import { getLocalPreviewSrc } from '../../mediaPaths';
 
 const LandingPage = () => {
   const [fullscreenVideo, setFullscreenVideo] = useState(null);
 
-  // ✅ VPS previews (MP4) + YouTube fullscreen on click
   const videos = [
     {
-      id: '78n8VpI1x3w',
       title: "Mama`s House",
-      previewType: 'mp4',
-      // ✅ switch to your compressed web file
-      previewSrc: 'https://videos.sjfilmworks.com/previews/mamashousee-web.mp4',
+      previewSrc: getLocalPreviewSrc('mamashousee-web.mp4'),
     },
     {
-      id: 'KLF-16EwrKk',
       title: 'Gigiri Social Club',
-      previewType: 'mp4',
-      // (not compressed yet — keep same)
-      previewSrc: 'https://videos.sjfilmworks.com/previews/gigiri-social-club-v2-mp4-preview.mp4',
+      previewSrc: getLocalPreviewSrc('gigiri-social-club-v2-mp4-preview.mp4'),
     },
     {
-      id: '0or1Q3YCDv8',
       title: '2025 Cohort Launch - Densu',
-      previewType: 'mp4',
-      // ✅ switch to your compressed web file
-      previewSrc: 'https://videos.sjfilmworks.com/previews/Densuu-web.mp4',
+      previewSrc: getLocalPreviewSrc('Densuu-web.mp4'),
     },
     {
-      id: 'nQ1kJvSL8mw',
       title: 'Farova by Savara',
-      previewType: 'mp4',
-      // (not compressed yet — keep same)
-      previewSrc: 'https://videos.sjfilmworks.com/previews/farova-forever-sj-films-website-version-mp4-preview.mp4',
+      previewSrc: getLocalPreviewSrc('farova-forever-sj-films-website-version-mp4-preview.mp4'),
     },
   ];
 
@@ -44,76 +33,18 @@ const LandingPage = () => {
     setFullscreenVideo(null);
   };
 
-  // Fullscreen URL (YouTube)
-  const buildFullscreenSrc = (id) =>
-    `https://www.youtube.com/embed/${id}?autoplay=1&controls=1` +
-    `&modestbranding=1&rel=0&iv_load_policy=3&showinfo=0`;
-
-  // ✅ autoplay helper (some browsers need a play() nudge)
-  const MP4Preview = ({ src, title }) => {
-    const ref = useRef(null);
-
-    useEffect(() => {
-      const v = ref.current;
-      if (!v) return;
-
-      const tryPlay = async () => {
-        try {
-          v.muted = true;
-          v.playsInline = true;
-          const p = v.play();
-          if (p && typeof p.catch === 'function') await p;
-        } catch {
-          // ignore (autoplay policies / buffering)
-        }
-      };
-
-      tryPlay();
-    }, [src]);
-
-    const nudge = () => {
-      const v = ref.current;
-      if (!v) return;
-      const p = v.play();
-      if (p && typeof p.catch === 'function') p.catch(() => {});
-    };
-
-    return (
-      <video
-        ref={ref}
-        className="preview-video"
-        src={src}
-        autoPlay
-        muted
-        loop
-        playsInline
-        // ✅ better for performance (don’t download full file immediately)
-        preload="metadata"
-        onCanPlay={nudge}
-        onLoadedData={nudge}
-        aria-label={title}
-        disablePictureInPicture
-        controlsList="nodownload noplaybackrate noremoteplayback"
-      />
-    );
-  };
-
   const VideoStage = ({ video, className, onClick }) => (
     <div className={className} onClick={onClick}>
       <div className="video-stage">
-        <div className="video-stage-inner">
-          {video.previewType === 'mp4' ? (
-            <MP4Preview src={video.previewSrc} title={video.title} />
-          ) : (
-            <iframe
-              src={`https://www.youtube.com/embed/${video.id}?autoplay=1&mute=1&loop=1&playlist=${video.id}&controls=0&modestbranding=1&rel=0&iv_load_policy=3&fs=0&showinfo=0`}
-              title={video.title}
-              frameBorder="0"
-              allow="autoplay; encrypted-media"
-              allowFullScreen
-              loading="lazy"
-            />
-          )}
+        <div
+          className="video-stage-inner"
+          style={{ aspectRatio: 'auto', width: '100%', height: '100%' }}
+        >
+          <PreviewVideo
+            mp4Src={video.previewSrc}
+            title={video.title}
+            className="preview-video"
+          />
         </div>
       </div>
 
@@ -133,13 +64,15 @@ const LandingPage = () => {
             </svg>
           </button>
 
-          <iframe
+          <video
             className="fullscreen-video"
-            src={buildFullscreenSrc(videos[fullscreenVideo].id)}
+            src={videos[fullscreenVideo].previewSrc}
+            controls
+            autoPlay
+            playsInline
+            preload="metadata"
             title={videos[fullscreenVideo].title}
-            frameBorder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
+            style={{ objectFit: 'contain', width: '95vw', height: '95vh', background: '#000' }}
           />
         </div>
       )}
