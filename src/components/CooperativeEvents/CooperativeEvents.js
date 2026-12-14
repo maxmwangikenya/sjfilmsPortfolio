@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import "./CooperativeEvents.css";
 import PreviewVideo from "../PreviewVideo";
 import { getLocalPreviewSrc } from '../../mediaPaths';
